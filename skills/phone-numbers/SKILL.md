@@ -27,7 +27,9 @@ refused as free rows that say what to send instead.
 
 The three phone tools return one row per entry: `primaryPhone` (E.164), `phones` (every
 mobile number on record), `phoneCount`, `linkedinUrl`, `fullName`, `jobTitle`, `company`,
-`location`, `country`. One found row is one charge however many numbers it carries.
+`location`, `country`. `linkedin-to-phone` rows also carry the free career card
+(`experience`, `education`, `skills`, `about`; no emails or social links). One found row is
+one charge however many numbers it carries.
 
 Free statuses: `no_phone` (the person is known, no number on record), `not_found`,
 `profile_removed`, `invalid`, `paused`, `error`; `email-to-phone` adds `ambiguous` (several
@@ -60,11 +62,13 @@ Point these rows out and suggest checking `linkedinUrl` or the job title.
 
 ## Cost
 
-Per 1,000 numbers found: $12 on the Free plan, $11 on Starter, $10 on Scale, $9 on Business
-and up (read from the Apify Store on 2026-10-30; the tool description's price applies if it
-differs). `social-handle-lookup` charges $8 per 1,000 people delivered with a live contact,
-$3.20 per profile otherwise. State the ceiling (entries × $0.012) and the expected count
-from the hit rates above before the run.
+Per 1,000 numbers found: $18 on the Free and Starter plans, $16 on Scale, $14 on Business
+and up (read from the Apify Store on 2026-12-08; the tool description's price applies if it
+differs). A miss is free. `social-handle-lookup` charges $3.20 per 1,000 profiles ($2.88
+Scale, $2.56 Business and up) and $8 ($7.20, $6.40) per 1,000 people delivered with a live
+contact. State the ceiling (entries × $0.018 on the Free and Starter plans) and
+the expected count from the hit rates above before the run. Example: 200 entries cost at
+most $3.60; at the 8% hit rate for other US profiles, about 16 numbers, so about $0.29.
 
 ## Rules
 

@@ -48,8 +48,8 @@ Reading it:
 - Call an address verified only when one of these fields says `valid`; otherwise it is an
   unverified candidate.
 
-Price per 1,000: $8 per name that produces candidates; $6 more per top candidate checked
-(charged only when the check answered). A name with nothing found is free; the same person
+Price per 1,000: $8 per name that produces candidates ($7.20 Scale, $6.40 Business and up);
+$6 more per top candidate checked ($5.40, $4.80), charged only when the check answered. A name with nothing found is free; the same person
 twice in one run is looked up and charged once.
 
 ## Profile from a name: `b2bsearch--name-to-profile`
@@ -69,8 +69,13 @@ Output: `profileUrl`, `fullName`, `headline`, `jobTitle`, `companyName`, `locati
 `found`, `ambiguous` (namesakes, free, with the holder count in `_nameMatchCount`),
 `not_found`, `invalid`.
 
-Price per 1,000 found: $3.20 for the profile; $8 with `contacts: true` when a contact that
-reaches the person today is on record. The same name twice is charged once.
+Price per 1,000 found: $3.20 for each name resolved ($2.88 Scale, $2.56 Business and up),
+plus $2 ($1.80, $1.60) with the full career profile on the row (`includeFullProfile`, on
+unless turned off; off, the row is the short name, current role, location and profile URL);
+$8 ($7.20, $6.40) with `contacts: true` when a contact that reaches the person today is on
+record. On the contacts row a direct phone adds $10 per 1,000 people who have one ($9, $8)
+and social links $3 (`includePhones`, `includeSocialLinks`, on unless turned off; the row
+then says `phoneOnRecord` or `socialLinksOnRecord`). The same name twice is charged once.
 
 ## Rules
 

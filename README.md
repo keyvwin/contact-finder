@@ -106,19 +106,35 @@ Streamable HTTP, OAuth 2.1 with dynamic client registration; an `Authorization: 
 
 Every tool charges per found row; a miss, an invalid entry and a person without the
 requested field are free rows that say why. Per 1,000 found rows, read from the Apify
-Store on 2026-10-30 (the tool description's price applies if it differs):
+Store on 2026-12-08 (the tool description's price applies if it differs). Prices are for
+the Free and Starter plans, Scale, and Business and up; one number means the same on every
+plan:
 
-| Tool | Charged when | Free plan | Business plan and up |
-|---|---|---|---|
-| `linkedin-email-finder` | an address at the current employer or a personal one / only an older company address | $8 / $3 | same |
-| `linkedin-to-phone`, `email-to-phone`, `name-to-phone` | a mobile number is found | $12 | $9 |
-| `profile-lookup`, `reverse-email-lookup`, `name-to-profile` | a person is found / with a live email or phone (`contacts: true`) | $3.20 / $8 | $2.56 / $6.40 |
-| `email-to-linkedin` | a profile URL is found | $3.20 | $2.56 |
-| `work-email-finder` | a name produces candidates / the top candidate is checked | $8 / +$6 | same |
-| `email-to-company` | a current employer is found | $3.80 | same |
-| `social-handle-lookup`, `bulk-people-enrichment` | a person is found / with a live email or phone | $3.20 / $8 | same |
-| `twitter-to-email`, `facebook-to-email` | an email is found | $8 | same |
-| `waterfall-lead-enrichment` | a person / with an email or phone / a company | $3.20 / $8 / $5.50 | $3.20 / $8 / $4.40 |
+| Tool | Charged when | Free and Starter | Scale | Business and up |
+|---|---|---|---|---|
+| `linkedin-email-finder` | an address at the current employer or a personal one / only an older company address | $10 / $3 | $9 / $3 | $8 / $3 |
+| `linkedin-to-phone`, `email-to-phone`, `name-to-phone` | a mobile number is found | $18 | $16 | $14 |
+| `profile-lookup` | a person is found / with a live email, phone or social link (`contacts: true`) | $3.20 / $8 | $2.88 / $7.20 | $2.56 / $6.40 |
+| `reverse-email-lookup` | a person is found / with `contacts: true` | $6 / $8 | $4.50 / $7.20 | $2.56 / $6.40 |
+| `name-to-profile` | a name is resolved / with `contacts: true`; the full career profile adds $2 ($1.80 Scale, $1.60 Business and up) | $3.20 / $8 | $2.88 / $7.20 | $2.56 / $6.40 |
+| `email-to-linkedin` | a profile URL is found (the row carries the career card free) | $6 | $4.50 | $2.56 |
+| `work-email-finder` | a name produces candidates / the top candidate is checked (`verifyTopCandidate`) | $8 / $6 | $7.20 / $5.40 | $6.40 / $4.80 |
+| `social-handle-lookup` | a person is found / with a live contact | $3.20 / $8 | $2.88 / $7.20 | $2.56 / $6.40 |
+| `bulk-people-enrichment` | a person is found / with `contacts: true` | $3.20 / $8 | same | same |
+| `facebook-to-email` | an email is found | $8 | $7.20 | $6.40 |
+| `email-to-company`, `twitter-to-email`, `waterfall-lead-enrichment` | deprecated (see below) | the price is in the Actor's description | | |
+
+Add-ons on the contacts rows of `profile-lookup`, `reverse-email-lookup`, `name-to-profile`
+and `bulk-people-enrichment`: a direct phone $10 per 1,000 people who have one ($9 Scale,
+$8 Business and up) and social links $3 per 1,000 people who have them. `includePhones`
+and `includeSocialLinks` are on unless turned off; off, the row says `phoneOnRecord` or
+`socialLinksOnRecord`. `linkedin-email-finder` has options that are off unless asked for: a
+profile without an email $3.50 (`includeProfilesWithoutEmail`), a direct phone $18
+(`includePhones`), social links $3 (`includeSocialLinks`); no email means no charge.
+
+`waterfall-lead-enrichment` is no longer developed: use `bulk-people-enrichment`.
+`email-to-company` is replaced by `reverse-email-lookup`, and `twitter-to-email` by
+`social-handle-lookup`. Existing runs keep working.
 
 Each run also carries Apify's start fee of $0.0002. On the Free Apify plan each Actor gives
 an account 500 rows a month (found rows and misses alike) and up to 100 rows per run; any

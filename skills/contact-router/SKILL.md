@@ -68,20 +68,36 @@ The ceiling of a run is entries × price per found row. Say it in one sentence, 
 expected hit rate from the route's skill, and wait for a yes above $5. Misses are free, so
 the bill is usually well below the ceiling.
 
-Per 1,000 found rows, read from the Apify Store on 2026-10-30; the tool description's price
-applies if it differs:
+Per 1,000 found rows, read from the Apify Store on 2026-12-08; the tool description's price
+applies if it differs. Columns: Free and Starter / Scale / Business and up; one number is the
+same on every plan:
 
-| Tool | Free plan | Business plan and up |
-|---|---|---|
-| `linkedin-email-finder`: current employer or personal / older company only | $8 / $3 | same |
-| `linkedin-to-phone`, `email-to-phone`, `name-to-phone` | $12 | $9 |
-| `profile-lookup`, `reverse-email-lookup`, `name-to-profile`: person / with a live contact | $3.20 / $8 | $2.56 / $6.40 |
-| `email-to-linkedin` | $3.20 | $2.56 |
-| `work-email-finder`: candidates / top candidate checked | $8 / +$6 | same |
-| `email-to-company` | $3.80 | same |
-| `social-handle-lookup`, `bulk-people-enrichment`: person / with a live contact | $3.20 / $8 | same |
-| `twitter-to-email`, `facebook-to-email` | $8 | same |
-| `waterfall-lead-enrichment`: person / with email or phone / company | $3.20 / $8 / $5.50 | $3.20 / $8 / $4.40 |
+| Tool | Free and Starter | Scale | Business and up |
+|---|---|---|---|
+| `linkedin-email-finder`: current employer or personal / older company only | $10 / $3 | $9 / $3 | $8 / $3 |
+| `linkedin-to-phone`, `email-to-phone`, `name-to-phone` | $18 | $16 | $14 |
+| `profile-lookup`: person / with a live contact | $3.20 / $8 | $2.88 / $7.20 | $2.56 / $6.40 |
+| `reverse-email-lookup`: person / with a live contact | $6 / $8 | $4.50 / $7.20 | $2.56 / $6.40 |
+| `name-to-profile`: name resolved / with a live contact; full career profile +$2 | $3.20 / $8 | $2.88 / $7.20 | $2.56 / $6.40 |
+| `email-to-linkedin` (the row carries the career card free) | $6 | $4.50 | $2.56 |
+| `work-email-finder`: candidates / top candidate checked | $8 / +$6 | $7.20 / +$5.40 | $6.40 / +$4.80 |
+| `social-handle-lookup`: person / with a live contact | $3.20 / $8 | $2.88 / $7.20 | $2.56 / $6.40 |
+| `bulk-people-enrichment`: person / with a live contact | $3.20 / $8 | same | same |
+| `facebook-to-email` | $8 | $7.20 | $6.40 |
+| `email-to-company`, `twitter-to-email`, `waterfall-lead-enrichment` (deprecated) | the price is in the Actor's description | | |
+
+Phones and social links are add-ons on the contacts rows of `profile-lookup`,
+`reverse-email-lookup`, `name-to-profile` and `bulk-people-enrichment`: a direct phone $10 per
+1,000 people who have one ($9 Scale, $8 Business and up), social links $3 per 1,000 people
+who have them. `includePhones` and `includeSocialLinks` are on unless turned off; set them to
+`false` when the user asked only for emails, and the row says `phoneOnRecord` or
+`socialLinksOnRecord` instead. On `linkedin-email-finder` the options are off unless asked for:
+a profile without an email $3.50 (`includeProfilesWithoutEmail`), a direct phone $18
+(`includePhones`), social links $3 (`includeSocialLinks`); no email, no charge.
+
+Deprecated, not developed any more: `waterfall-lead-enrichment` (use
+`bulk-people-enrichment`), `email-to-company` (use `reverse-email-lookup`), `twitter-to-email`
+(use `social-handle-lookup`). Existing runs keep working.
 
 Plus a start fee of $0.0002 per run. `callOptions.maxTotalChargeUsd` on `call-actor` is a
 hard spend cap; a run that reaches it stops, and only the rows already delivered are

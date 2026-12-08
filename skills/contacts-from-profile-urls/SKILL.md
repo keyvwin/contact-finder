@@ -26,7 +26,14 @@ Statuses: `found`, `no_email` (matched, nothing to sell; still names the person,
 `_note` says when a personal mailbox is on record but was not asked for), `not_found`,
 `profile_removed`, `invalid`, `error` (run the entry again). Only `found` is charged.
 
-Price per 1,000 found: $8 for `work_current` or `personal`, $3 for `work_other`.
+Price per 1,000 found: $10 on the Free and Starter plans, $9 on Scale, $8 on Business and up
+for `work_current` or `personal`; $3 on every plan for `work_other`. No email, no charge.
+
+Options, all off unless the user asks: `includeProfilesWithoutEmail` returns a profile with
+no address as a full profile instead of a free `no_email` row ($3.50 per 1,000, $3.15 Scale,
+$2.80 Business and up); `includePhones` adds a direct phone on each paid row that has one
+($18, $16, $14); `includeSocialLinks` adds X, Facebook and GitHub links ($3). No number or
+link, no charge. Every paid row carries the full profile (experience, education, skills).
 
 Hit rate, from the Actor README (30 September 2026, 200 people per country holding a
 current B2B title):
@@ -62,10 +69,14 @@ Without `contacts` the row is the career record: `fullName`, `headline`, `jobTit
 `companyLine`) and X, Facebook and GitHub links. `_tier` says which price the row was
 charged at.
 
-Price per 1,000 found: $3.20 for the profile; $8 with `contacts: true` when the person has a
-contact that reaches them today (a personal mailbox, an address at the current employer, a
-phone that is not a switchboard, or a social link). Everyone else ships at $3.20, old work
-addresses included. The README measured the $8 tier applying to 53% of people in the US, 42%
+Price per 1,000 found: $3.20 for the profile ($2.88 Scale, $2.56 Business and up); $8 ($7.20,
+$6.40) with `contacts: true` when the person has a contact that reaches them today (a
+personal mailbox, an address at the current employer, a phone that is not a switchboard, or
+a social link). Everyone else ships at the profile price, old work addresses included. On
+the contacts row a direct phone adds $10 per 1,000 people who have one ($9, $8) and social
+links $3; `includePhones` and `includeSocialLinks` are on unless turned off, and the row
+then says `phoneOnRecord` or `socialLinksOnRecord`. For a 1,000-URL list with contacts, phones
+and links all found, the ceiling is $21 on the Free and Starter plans. The README measured the $8 tier applying to 53% of people in the US, 42%
 in India, 40% in France, 33% in the UK and 32% in Germany (30 September 2026).
 
 `mustHave: ["currentWorkEmail"]` or `["phone"]` delivers and charges only people who have

@@ -10,9 +10,9 @@ wants back and by what they want to pay for.
 
 | The user wants | Tool | Charged per 1,000 |
 |---|---|---|
-| the person: name, title, employer, profile URL, career | `b2bsearch--reverse-email-lookup` | $3.20 found; $8 with a live contact |
-| only the profile URL and a short card | `b2bsearch--email-to-linkedin` | $3.20 per profile URL found |
-| where someone works now, from a personal address | `b2bsearch/email-to-company` | $3.80 per current employer found |
+| the person: name, title, employer, profile URL, career | `b2bsearch--reverse-email-lookup` | $6 found ($4.50 Scale, $2.56 Business and up); $8 with a live contact ($7.20, $6.40) |
+| the profile URL with name, current role and the career card | `b2bsearch--email-to-linkedin` | $6 per profile URL found ($4.50 Scale, $2.56 Business and up) |
+| where someone works now, from a personal address | `b2bsearch/email-to-company` (deprecated; use `reverse-email-lookup`) | the price is in the Actor's description |
 
 `email-to-linkedin` and `email-to-company` clean `Name <address>`, `mailto:` links and
 capitals, refuse shared mailboxes such as `info@` as free `role_address` rows, and return an
@@ -27,7 +27,11 @@ Output: `profileUrl`, `fullName`, `headline`, `jobTitle`, `companyName`, `locati
 `countryCode`, `experience`, `education`, `skills`. With `contacts: true` the row adds the
 person's other emails and phones (`email`, `emailType`, `employerMatch`, `workEmails`,
 `personalEmails`, `phone`, `phones`); the address you looked up is never sold back, and the
-$8 price applies only when another working contact is on record. Statuses: `found`,
+$8 price applies only when another working contact is on record. On the contacts row a
+direct phone adds $10 per 1,000 people who have one ($9 Scale, $8 Business and up) and social
+links $3; `includePhones` and `includeSocialLinks` are on unless turned off, and the row then
+says `phoneOnRecord` or `socialLinksOnRecord`. A link equal to the one you looked up is not
+charged. Statuses: `found`,
 `not_found`, `invalid`, `missing_required`; only `found` is charged.
 
 Use `compact: true` when the rows go into the conversation.
@@ -39,7 +43,8 @@ Input: `emails`. Put the name beside a work address to find more: `Jane Doe
 address is not on record is the person looked up by name at the address's company.
 
 Output: `linkedinUrl`, `fullName`, `headline`, `jobTitle`, `company`, `companyLinkedinUrl`,
-`location`, `country`, `matchedVia` (`as_given`, `gmail_normalized` or `name_and_domain`),
+`location`, `country`, the free career card (`experience`, `education`, `skills`, `about`),
+`matchedVia` (`as_given`, `gmail_normalized` or `name_and_domain`),
 `matchedEmail`. Statuses: `found`, `not_found`, `ambiguous`, `invalid`, `duplicate`,
 `role_address`, `profile_removed`, `error`.
 
