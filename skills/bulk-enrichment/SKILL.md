@@ -74,3 +74,10 @@ it is in the dataset, and ten consecutive service errors stop the run early.
    `compact: true` on the run when rows go into the conversation.
 5. Report counts by `_status`, emails labelled work or personal, and the dataset id so the
    user can export CSV or Excel from Apify Console.
+
+<!-- actor-links:start -->
+## Actor pages
+
+- [Bulk LinkedIn Profile Scraper & Email Enrichment](https://apify.com/b2bsearch/bulk-people-enrichment)
+- [Company Enrichment by Domain](https://apify.com/b2bsearch/domain-to-company)
+<!-- actor-links:end -->

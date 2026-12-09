@@ -132,3 +132,20 @@ inside the call; a large run returns `RUNNING`, poll it with `get-actor-run`. Re
   name and a domain yourself; `work-email-finder` returns candidates and says so.
 - B2B use only. The user is responsible for a lawful basis and for the rules that apply to
   their outreach, including GDPR and CAN-SPAM.
+
+<!-- actor-links:start -->
+## Actor pages
+
+- [LinkedIn Email Finder](https://apify.com/b2bsearch/linkedin-email-finder)
+- [LinkedIn Phone Number Finder](https://apify.com/b2bsearch/linkedin-to-phone)
+- [LinkedIn Profile Scraper](https://apify.com/b2bsearch/profile-lookup)
+- [Reverse Email Lookup](https://apify.com/b2bsearch/reverse-email-lookup)
+- [Email to LinkedIn Profile Finder](https://apify.com/b2bsearch/email-to-linkedin)
+- [Email to Phone Number Finder](https://apify.com/b2bsearch/email-to-phone)
+- [Work Email Finder by Name & Domain](https://apify.com/b2bsearch/work-email-finder)
+- [LinkedIn Profile URL Finder by Name & Company Domain](https://apify.com/b2bsearch/name-to-profile)
+- [Phone Number Finder by Name & Company](https://apify.com/b2bsearch/name-to-phone)
+- [GitHub, X & Facebook Handle to LinkedIn Profile Finder](https://apify.com/b2bsearch/social-handle-lookup)
+- [Facebook to Email Finder](https://apify.com/b2bsearch/facebook-to-email)
+- [Bulk LinkedIn Profile Scraper & Email Enrichment](https://apify.com/b2bsearch/bulk-people-enrichment)
+<!-- actor-links:end -->

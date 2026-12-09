@@ -77,3 +77,12 @@ most $3.60; at the 8% hit rate for other US profiles, about 16 numbers, so about
   TCPA and the Do Not Call rules: check numbers against the National Do Not Call Registry
   and get the consent the law requires before using an autodialer, a prerecorded voice or
   text messages. Pass this on when the user plans calls or texts.
+
+<!-- actor-links:start -->
+## Actor pages
+
+- [Email to Phone Number Finder](https://apify.com/b2bsearch/email-to-phone)
+- [Phone Number Finder by Name & Company](https://apify.com/b2bsearch/name-to-phone)
+- [GitHub, X & Facebook Handle to LinkedIn Profile Finder](https://apify.com/b2bsearch/social-handle-lookup)
+- [LinkedIn Phone Number Finder](https://apify.com/b2bsearch/linkedin-to-phone)
+<!-- actor-links:end -->

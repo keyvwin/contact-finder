@@ -84,3 +84,10 @@ then says `phoneOnRecord` or `socialLinksOnRecord`). The same name twice is char
 - Tell the user which addresses are on record, which are candidates, and which were checked
   and with what verdict.
 - For a phone number from a name and a domain, see the `phone-numbers` skill.
+
+<!-- actor-links:start -->
+## Actor pages
+
+- [Work Email Finder by Name & Domain](https://apify.com/b2bsearch/work-email-finder)
+- [LinkedIn Profile URL Finder by Name & Company Domain](https://apify.com/b2bsearch/name-to-profile)
+<!-- actor-links:end -->

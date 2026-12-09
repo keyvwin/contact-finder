@@ -93,3 +93,11 @@ whenever rows go into the conversation.
 | email, phone and career together | `profile-lookup` with `contacts: true` |
 | career history, no contacts | `profile-lookup` |
 | more than 1,000 URLs | the `bulk-enrichment` skill |
+
+<!-- actor-links:start -->
+## Actor pages
+
+- [LinkedIn Profile Scraper](https://apify.com/b2bsearch/profile-lookup)
+- [LinkedIn Email Finder](https://apify.com/b2bsearch/linkedin-email-finder)
+- [LinkedIn Phone Number Finder](https://apify.com/b2bsearch/linkedin-to-phone)
+<!-- actor-links:end -->

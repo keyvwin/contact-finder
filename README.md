@@ -165,6 +165,23 @@ Same data and the same Apify account, split by job:
 
 All of them install from one Claude Code marketplace: `claude plugin marketplace add keyvwin/b2bsearch-plugin`.
 
+<!-- actor-links:start -->
+## Apify Actors used here
+
+- [LinkedIn Email Finder](https://apify.com/b2bsearch/linkedin-email-finder)
+- [LinkedIn Phone Number Finder](https://apify.com/b2bsearch/linkedin-to-phone)
+- [LinkedIn Profile Scraper](https://apify.com/b2bsearch/profile-lookup)
+- [Reverse Email Lookup](https://apify.com/b2bsearch/reverse-email-lookup)
+- [Email to LinkedIn Profile Finder](https://apify.com/b2bsearch/email-to-linkedin)
+- [Work Email Finder by Name & Domain](https://apify.com/b2bsearch/work-email-finder)
+- [LinkedIn Profile URL Finder by Name & Company Domain](https://apify.com/b2bsearch/name-to-profile)
+- [Bulk LinkedIn Profile Scraper & Email Enrichment](https://apify.com/b2bsearch/bulk-people-enrichment)
+- [Email to Phone Number Finder](https://apify.com/b2bsearch/email-to-phone)
+- [Phone Number Finder by Name & Company](https://apify.com/b2bsearch/name-to-phone)
+- [GitHub, X & Facebook Handle to LinkedIn Profile Finder](https://apify.com/b2bsearch/social-handle-lookup)
+- [Facebook to Email Finder](https://apify.com/b2bsearch/facebook-to-email)
+<!-- actor-links:end -->
+
 ## License
 
 MIT, see [LICENSE](LICENSE). Issues and requests: the GitHub issue tracker of this
