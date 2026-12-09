@@ -1,11 +1,11 @@
 ---
 name: bulk-enrichment
-description: Enrich a CSV of people, up to 50,000 rows per run, by whatever key each row carries - email, profile URL, GitHub / X / Facebook handle, or full name with a company domain. b2bsearch--bulk-people-enrichment returns one enriched row per CSV row, with emails and phones when contacts is on; b2bsearch/waterfall-lead-enrichment (through call-actor; deprecated, not developed any more) also takes rows that carry only a company website and returns the company record for them, with contacts on by default. Use for "enrich this CSV", "bulk enrichment", "add emails and phones to this spreadsheet", "contact enrichment for our CRM export", "I have a mix of emails, profile URLs and names", "enrich these contacts and accounts in one file", or any list over 1,000 entries.
+description: Enrich a CSV of people, up to 50,000 rows per run, by whatever key each row carries - email, profile URL, GitHub / X / Facebook handle, or full name with a company domain. b2bsearch--bulk-people-enrichment returns one enriched row per CSV row, with emails and phones when contacts is on; rows that carry only a company website are not people rows, so they go to b2bsearch/domain-to-company (through call-actor). Use for "enrich this CSV", "bulk enrichment", "add emails and phones to this spreadsheet", "contact enrichment for our CRM export", "I have a mix of emails, profile URLs and names", "enrich these contacts and accounts in one file", or any list over 1,000 entries.
 ---
 
 # Bulk enrichment
 
-Two tools read a CSV and answer every row by the strongest key it carries: email address,
+One tool reads a CSV and answers every row by the strongest key it carries: email address,
 then profile URL, then social handle (GitHub, X, Facebook), then full name with the company
 domain. The output has one row per input row, tagged with its CSV record number in
 `_input.row` (the header is record 1), so it joins back onto the user's file.
@@ -13,7 +13,7 @@ domain. The output has one row per input row, tagged with its CSV record number 
 | The file | Tool |
 |---|---|
 | people only, any mix of keys | `b2bsearch--bulk-people-enrichment` |
-| people, plus rows that carry only a company website | `b2bsearch/waterfall-lead-enrichment` (deprecated; `bulk-people-enrichment` is the current Actor) |
+| people, plus rows that carry only a company website | `b2bsearch--bulk-people-enrichment` for the people rows; `b2bsearch/domain-to-company` (input `domains`) for the website-only rows |
 | under 1,000 rows of one key type, one field wanted | the narrow tool for that key (see `contact-router`) |
 
 Before sending a big file, check the Free plan limits in `contact-router`: they cap each run
@@ -29,8 +29,8 @@ Recognised columns:
 
 - `bulk-people-enrichment`: `email`, `profile_url`, `github`, `twitter`, `facebook`,
   `full_name` (or `first_name` + `last_name`), `domain`.
-- `waterfall-lead-enrichment`: the same, plus `linkedin_url` for the profile URL and
-  `website` or `company_website` for the domain. Other columns are ignored.
+  Other columns are ignored. A `domain` counts only beside a name; a row with just a company
+  website is not a person row, split those out and run them through `domain-to-company`.
 
 Rename the user's headers to these before the run if they differ. A bare name with no
 domain resolves only when exactly one profile carries it; namesakes come back as free
@@ -57,23 +57,6 @@ them. Off, the row says `phoneOnRecord` or `socialLinksOnRecord`.
 
 Long runs checkpoint and resume after a platform server move, a row is charged only after
 it is in the dataset, and ten consecutive service errors stop the run early.
-
-## `b2bsearch/waterfall-lead-enrichment`
-
-Through `call-actor`. Input: `csv`, `contacts` (default `true` here), `mustHave` (does not
-affect company rows), `compact`. A cell that is empty or unusable is skipped and the next
-key is tried; a row with nothing usable is a free `invalid` row.
-
-A person row carries the profile and, with contacts, the email and phone that reach the
-person today. A company row (only a website) carries `domain`, `companyName`,
-`linkedinUrl`, `employeeCount`, `employeeRange`, `industry`, `country`, `hqLocality`,
-`founded`, `hasFunding`, `lastRoundType`, `lastRoundDate`.
-
-Free rows: `not_found`, `ambiguous` (a shared name, or a website several companies claim),
-`invalid`, `profile_removed`, `duplicate`, `missing_required`.
-
-The price is in the Actor's description (it is deprecated; `bulk-people-enrichment` above is
-the current Actor for people rows, `domain-to-company` for bare domains).
 
 ## Running a big file
 

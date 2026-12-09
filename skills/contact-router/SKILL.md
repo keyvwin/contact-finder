@@ -31,16 +31,16 @@ list is for before running anything.
 | profile URLs | career, emails and phones in one row | `b2bsearch--profile-lookup` | `profileUrls`, `contacts: true` |
 | email addresses | the person, title, employer, profile URL | `b2bsearch--reverse-email-lookup` | `emails` |
 | email addresses | the profile URL only | `b2bsearch--email-to-linkedin` | `emails` |
-| personal email addresses | current employer and job title | `b2bsearch/email-to-company` | `emails` |
+| personal email addresses | current employer and job title | `b2bsearch--reverse-email-lookup` | `emails` |
 | email addresses | mobile number | `b2bsearch/email-to-phone` | `emails` |
 | name + company domain | work email | `b2bsearch--work-email-finder` | `lookups` |
 | name + company domain | profile URL | `b2bsearch--name-to-profile` | `names`, `companyDomain` |
 | name + company domain | mobile number | `b2bsearch/name-to-phone` | `names`, `companyDomain` |
 | GitHub, X or Facebook handle | the person; emails and phones | `b2bsearch/social-handle-lookup` | `network`, `handles`, `contacts` |
-| X handles | email only | `b2bsearch/twitter-to-email` | `handles` |
+| X handles | the person; emails with `contacts: true` | `b2bsearch/social-handle-lookup` | `network: twitter`, `handles`, `contacts` |
 | Facebook usernames | email only | `b2bsearch/facebook-to-email` | `profiles` |
 | a CSV of people | enriched rows | `b2bsearch--bulk-people-enrichment` | `csv`, `contacts` |
-| a CSV with people and bare company domains | people rows and company rows | `b2bsearch/waterfall-lead-enrichment` | `csv` |
+| a CSV with people and bare company domains | people rows; company rows | `b2bsearch--bulk-people-enrichment` for the people rows, `b2bsearch/domain-to-company` for the domain-only rows | `csv`; `domains` |
 
 Rules of thumb:
 
@@ -84,7 +84,7 @@ same on every plan:
 | `social-handle-lookup`: person / with a live contact | $3.20 / $8 | $2.88 / $7.20 | $2.56 / $6.40 |
 | `bulk-people-enrichment`: person / with a live contact | $3.20 / $8 | same | same |
 | `facebook-to-email` | $8 | $7.20 | $6.40 |
-| `email-to-company`, `twitter-to-email`, `waterfall-lead-enrichment` (deprecated) | the price is in the Actor's description | | |
+| `domain-to-company`: company found | $6.50 | $5.50 | $4.40 |
 
 Phones and social links are add-ons on the contacts rows of `profile-lookup`,
 `reverse-email-lookup`, `name-to-profile` and `bulk-people-enrichment`: a direct phone $10 per
@@ -95,9 +95,9 @@ who have them. `includePhones` and `includeSocialLinks` are on unless turned off
 a profile without an email $3.50 (`includeProfilesWithoutEmail`), a direct phone $18
 (`includePhones`), social links $3 (`includeSocialLinks`); no email, no charge.
 
-Deprecated, not developed any more: `waterfall-lead-enrichment` (use
-`bulk-people-enrichment`), `email-to-company` (use `reverse-email-lookup`), `twitter-to-email`
-(use `social-handle-lookup`). Existing runs keep working.
+Deprecated, use the successor: `waterfall-lead-enrichment` → `bulk-people-enrichment`,
+`email-to-company` → `reverse-email-lookup` (person and employer) or `domain-to-company`
+(company card), `twitter-to-email` → `social-handle-lookup`. Existing runs keep working.
 
 Plus a start fee of $0.0002 per run. `callOptions.maxTotalChargeUsd` on `call-actor` is a
 hard spend cap; a run that reaches it stops, and only the rows already delivered are

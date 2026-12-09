@@ -19,13 +19,13 @@ account; misses are free.
 | name + company domain | ranked work email candidates, optional check of the best one | `b2bsearch--work-email-finder` |
 | name + company domain | the profile URL and profile | `b2bsearch--name-to-profile` |
 | a CSV of up to 50,000 people | one enriched row per CSV row | `b2bsearch--bulk-people-enrichment` |
-| personal email addresses | current employer and job title | `call-actor` → `b2bsearch/email-to-company` |
+| personal email addresses | current employer and job title | `b2bsearch--reverse-email-lookup` |
 | email addresses | mobile number | `call-actor` → `b2bsearch/email-to-phone` |
 | name + company domain | mobile number | `call-actor` → `b2bsearch/name-to-phone` |
 | a GitHub, X or Facebook handle | the person; emails and phones with `contacts: true` | `call-actor` → `b2bsearch/social-handle-lookup` |
-| X handles | email address | `call-actor` → `b2bsearch/twitter-to-email` |
+| X handles | the person; emails and phones with `contacts: true` | `call-actor` → `b2bsearch/social-handle-lookup` (`network: twitter`) |
 | Facebook usernames | email address | `call-actor` → `b2bsearch/facebook-to-email` |
-| a CSV that mixes people and bare company domains | people rows and company rows | `call-actor` → `b2bsearch/waterfall-lead-enrichment` |
+| a CSV that mixes people and bare company domains | people rows (`b2bsearch--bulk-people-enrichment`) and company rows (the domain-only rows go to `b2bsearch/domain-to-company`) | `call-actor` → `b2bsearch/domain-to-company` |
 
 Seven skills teach the agent the method: route each ask to one tool, state the cost before
 the run, label every email as work or personal, report what was not found and why. See
@@ -122,7 +122,7 @@ plan:
 | `social-handle-lookup` | a person is found / with a live contact | $3.20 / $8 | $2.88 / $7.20 | $2.56 / $6.40 |
 | `bulk-people-enrichment` | a person is found / with `contacts: true` | $3.20 / $8 | same | same |
 | `facebook-to-email` | an email is found | $8 | $7.20 | $6.40 |
-| `email-to-company`, `twitter-to-email`, `waterfall-lead-enrichment` | deprecated (see below) | the price is in the Actor's description | | |
+| `domain-to-company` | a company is found | $6.50 | $5.50 | $4.40 |
 
 Add-ons on the contacts rows of `profile-lookup`, `reverse-email-lookup`, `name-to-profile`
 and `bulk-people-enrichment`: a direct phone $10 per 1,000 people who have one ($9 Scale,
@@ -132,9 +132,9 @@ and `includeSocialLinks` are on unless turned off; off, the row says `phoneOnRec
 profile without an email $3.50 (`includeProfilesWithoutEmail`), a direct phone $18
 (`includePhones`), social links $3 (`includeSocialLinks`); no email means no charge.
 
-`waterfall-lead-enrichment` is no longer developed: use `bulk-people-enrichment`.
-`email-to-company` is replaced by `reverse-email-lookup`, and `twitter-to-email` by
-`social-handle-lookup`. Existing runs keep working.
+Deprecated, use the successor: `waterfall-lead-enrichment` → `bulk-people-enrichment`,
+`email-to-company` → `reverse-email-lookup` (person and employer) or `domain-to-company`
+(company card), `twitter-to-email` → `social-handle-lookup`. Existing runs keep working.
 
 Each run also carries Apify's start fee of $0.0002. On the Free Apify plan each Actor gives
 an account 500 rows a month (found rows and misses alike) and up to 100 rows per run; any

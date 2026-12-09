@@ -1,22 +1,22 @@
 ---
 name: reverse-email-lookup
-description: Find out who is behind an email address, for one address or a list - name, job title, current employer, profile URL and career history. b2bsearch--reverse-email-lookup returns the person (their other emails and phones with contacts on); an email-to-profile lookup returns just the profile URL and a short card, and a name beside a work address raises the match rate; b2bsearch/email-to-company (through call-actor) turns personal Gmail, Outlook or Yahoo addresses into the current employer and job title. Use for "who is this email", "reverse email lookup", "find the profile for this email", "who signed up with this address", "which companies do these Gmail sign-ups work at", "email to company", "qualify these inbound leads", "add title and company to this email list".
+description: Find out who is behind an email address, for one address or a list - name, job title, current employer, profile URL and career history. b2bsearch--reverse-email-lookup returns the person (their other emails and phones with contacts on); an email-to-profile lookup returns just the profile URL and a short card, and a name beside a work address raises the match rate; personal Gmail, Outlook or Yahoo addresses go through the same tool and come back with the current employer and job title, and b2bsearch/domain-to-company (through call-actor) gives the company card. Use for "who is this email", "reverse email lookup", "find the profile for this email", "who signed up with this address", "which companies do these Gmail sign-ups work at", "email to company", "qualify these inbound leads", "add title and company to this email list".
 ---
 
 # Reverse email lookup
 
-Three tools, one input field (`emails`, up to 1,000 per run each). Pick by what the user
+Two tools, one input field (`emails`, up to 1,000 per run each). Pick by what the user
 wants back and by what they want to pay for.
 
 | The user wants | Tool | Charged per 1,000 |
 |---|---|---|
 | the person: name, title, employer, profile URL, career | `b2bsearch--reverse-email-lookup` | $6 found ($4.50 Scale, $2.56 Business and up); $8 with a live contact ($7.20, $6.40) |
 | the profile URL with name, current role and the career card | `b2bsearch--email-to-linkedin` | $6 per profile URL found ($4.50 Scale, $2.56 Business and up) |
-| where someone works now, from a personal address | `b2bsearch/email-to-company` (deprecated; use `reverse-email-lookup`) | the price is in the Actor's description |
+| where someone works now, from a personal address | `b2bsearch--reverse-email-lookup` (`jobTitle`, `companyName`) | as the first row |
 
-`email-to-linkedin` and `email-to-company` clean `Name <address>`, `mailto:` links and
-capitals, refuse shared mailboxes such as `info@` as free `role_address` rows, and return an
-address that several profiles share as a free `ambiguous` row; nothing is guessed.
+`email-to-linkedin` cleans `Name <address>`, `mailto:` links and capitals, refuses shared
+mailboxes such as `info@` as free `role_address` rows, and returns an address that several
+profiles share as a free `ambiguous` row; nothing is guessed.
 
 ## The person: `b2bsearch--reverse-email-lookup`
 
@@ -54,27 +54,17 @@ addresses with the name beside each one resolved at about 65%. The README notes 
 match can still be a namesake at the same company (about 2 in 100 such rows), which is why
 those rows say `matchedVia: name_and_domain`; tell the user which rows were matched by name.
 
-## Employer from a personal address: `b2bsearch/email-to-company`
+## Employer from a personal address: `b2bsearch--reverse-email-lookup`
 
-Through `call-actor`. Input: `emails`; personal mailboxes are the point, business addresses
-work too.
+Same tool, same input (`emails`); personal mailboxes (Gmail, Outlook, Yahoo) resolve like
+work ones. The employer and title are `companyName` and `jobTitle` on the row. A row is
+charged only when the person is found; `not_found`, `invalid` and `missing_required` are
+free. A position is the current one as the profile shows it: check the dates in
+`experience` before relying on it.
 
-Output: `company`, `jobTitle`, `positionStartDate`, `companyLinkedinUrl`,
-`otherCurrentCompanies`, `seniority`, `fullName`, `linkedinUrl`, `location`, `country`,
-`industry`, `emailType`. Here `emailType` describes the input address: `personal` for a
-consumer mailbox, `business` for anything else. `business` does not mean the address is at
-the current employer.
-
-A row is charged only when it names a current employer. Free statuses: `not_found`,
-`no_current_employer`, `ambiguous`, `profile_removed`, `invalid`, `role_address`, `error`.
-
-Hit rate, from the Actor README (2026-09-30, addresses published by software developers):
-about 35% of free-mailbox addresses resolved to a person, and about 86% of those had a
-current employer, so roughly 3 in 10 personal addresses return a company. A position counts
-as current while the profile shows no end date; check `positionStartDate` before relying on
-it.
-
-The row carries no company website, headcount or funding.
+The row carries no company website, headcount or funding. For the company card, take the
+domain of the employer and run `b2bsearch/domain-to-company` (through call-actor), input
+`domains`, $6.50 per 1,000 companies found ($5.50 Scale, $4.40 Business and up).
 
 ## Rules
 
